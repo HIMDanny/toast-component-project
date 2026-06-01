@@ -1,4 +1,5 @@
 import React from 'react';
+import { useEscapeKey } from '../../hooks/use-escape-key';
 
 export const ToastContext = React.createContext();
 
@@ -28,22 +29,6 @@ function ToastProvider({ children }) {
       {children}
     </ToastContext>
   );
-}
-
-function useEscapeKey(callback) {
-  React.useEffect(() => {
-    function handleEscapeKey(event) {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-
-        callback();
-      }
-    }
-
-    window.addEventListener('keydown', handleEscapeKey);
-
-    return () => window.removeEventListener('keydown', handleEscapeKey);
-  }, [callback]);
 }
 
 export default ToastProvider;
