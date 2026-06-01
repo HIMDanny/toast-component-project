@@ -7,6 +7,7 @@ import styles from './ToastPlayground.module.css';
 const VARIANT_OPTIONS = ['notice', 'warning', 'success', 'error'];
 
 function ToastPlayground() {
+  const [message, setMessage] = React.useState('');
   const [variant, setVariant] = React.useState('notice');
 
   return (
@@ -32,6 +33,8 @@ function ToastPlayground() {
             <textarea
               id="message"
               className={styles.messageInput}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
             />
           </div>
         </div>
