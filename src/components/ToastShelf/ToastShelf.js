@@ -2,8 +2,11 @@ import React from 'react';
 
 import Toast from '../Toast';
 import styles from './ToastShelf.module.css';
+import { useToast } from '../ToastProvider';
 
-function ToastShelf({ toasts, onClose }) {
+function ToastShelf() {
+  const { toasts, closeToast } = useToast();
+
   return (
     <ol className={styles.wrapper}>
       {toasts.map((toast) => (
@@ -13,7 +16,7 @@ function ToastShelf({ toasts, onClose }) {
         >
           <Toast
             variant={toast.variant}
-            onClose={() => onClose(toast.id)}
+            onClose={() => closeToast(toast.id)}
           >
             {toast.message}
           </Toast>

@@ -4,6 +4,7 @@ import Button from '../Button';
 import ToastShelf from '../ToastShelf';
 
 import styles from './ToastPlayground.module.css';
+import { useToast } from '../ToastProvider';
 
 const VARIANT_OPTIONS = ['notice', 'warning', 'success', 'error'];
 
@@ -11,12 +12,12 @@ function ToastPlayground() {
   const [message, setMessage] = React.useState('');
   const [variant, setVariant] = React.useState('notice');
 
-  const { toasts, showToast, closeToast } = useToast();
+  const { createToast } = useToast();
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    showToast(variant, message);
+    createToast(variant, message);
 
     setMessage('');
     setVariant('notice');
@@ -31,12 +32,7 @@ function ToastPlayground() {
         />
         <h1>Toast Playground</h1>
       </header>
-
-      <ToastShelf
-        toasts={toasts}
-        onClose={closeToast}
-      />
-
+      <ToastShelf />
       <form
         className={styles.controlsWrapper}
         onSubmit={handleSubmit}
@@ -101,22 +97,6 @@ function VariantRadioGroupItem({ label, value, checked, onChange }) {
       {label}
     </label>
   );
-}
-
-function useToast() {
-  const [toasts, setToasts] = React.useState([]);
-
-  function showToast(variant, message) {
-    const newToast = { id: crypto.randomUUID(), variant, message };
-
-    setToasts([...toasts, newToast]);
-  }
-
-  function closeToast(id) {
-    setToasts(toasts.filter((toast) => toast.id !== id));
-  }
-
-  return { toasts, showToast, closeToast };
 }
 
 export default ToastPlayground;
