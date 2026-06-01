@@ -9,6 +9,10 @@ export function useToast() {
 function ToastProvider({ children }) {
   const [toasts, setToasts] = React.useState([]);
 
+  useEscapeKey(() => {
+    setToasts([]);
+  });
+
   function createToast(variant, message) {
     const newToast = { id: crypto.randomUUID(), variant, message };
 
@@ -24,6 +28,22 @@ function ToastProvider({ children }) {
       {children}
     </ToastContext>
   );
+}
+
+function useEscapeKey(callback) {
+  React.useEffect(() => {
+    function handleEscapeKey(event) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+
+        callback();
+      }
+    }
+
+    window.addEventListener('keydown', handleEscapeKey);
+
+    return () => window.removeEventListener('keydown', handleEscapeKey);
+  }, [callback]);
 }
 
 export default ToastProvider;
