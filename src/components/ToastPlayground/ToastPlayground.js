@@ -1,7 +1,7 @@
 import React from 'react';
 
 import Button from '../Button';
-import Toast from '../Toast';
+import ToastShelf from '../ToastShelf';
 
 import styles from './ToastPlayground.module.css';
 
@@ -11,7 +11,16 @@ function ToastPlayground() {
   const [message, setMessage] = React.useState('');
   const [variant, setVariant] = React.useState('notice');
 
-  const [showToast, setShowToast] = React.useState(false);
+  const { toasts, showToast, closeToast } = useToast();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    showToast(variant, message);
+
+    setMessage('');
+    setVariant('notice');
+  };
 
   return (
     <div className={styles.wrapper}>
@@ -23,16 +32,15 @@ function ToastPlayground() {
         <h1>Toast Playground</h1>
       </header>
 
-      {showToast && (
-        <Toast
-          variant={variant}
-          onClose={() => setShowToast(false)}
-        >
-          {message}
-        </Toast>
-      )}
+      <ToastShelf
+        toasts={toasts}
+        onClose={closeToast}
+      />
 
-      <div className={styles.controlsWrapper}>
+      <form
+        className={styles.controlsWrapper}
+        onSubmit={handleSubmit}
+      >
         <div className={styles.row}>
           <label
             htmlFor="message"
@@ -69,10 +77,10 @@ function ToastPlayground() {
         <div className={styles.row}>
           <div className={styles.label} />
           <div className={`${styles.inputWrapper} ${styles.radioWrapper}`}>
-            <Button onClick={() => setShowToast(true)}>Pop Toast!</Button>
+            <Button type="submit">Pop Toast!</Button>
           </div>
         </div>
-      </div>
+      </form>
     </div>
   );
 }
@@ -93,6 +101,22 @@ function VariantRadioGroupItem({ label, value, checked, onChange }) {
       {label}
     </label>
   );
+}
+
+function useToast() {
+  const [toasts, setToasts] = React.useState([]);
+
+  function showToast(variant, message) {
+    const newToast = { id: crypto.randomUUID(), variant, message };
+
+    setToasts([...toasts, newToast]);
+  }
+
+  function closeToast(id) {
+    setToasts(toasts.filter((toast) => toast.id !== id));
+  }
+
+  return { toasts, showToast, closeToast };
 }
 
 export default ToastPlayground;
